@@ -10,8 +10,11 @@ export default {
     // 簡易ベアラー認証
     const auth = request.headers.get('authorization');
     const expected = `Bearer ${process.env.ACTION_SECRET}`;
-    if (!auth || auth !== expected) {
-      return new Response('Unauthorized', { status: 401 });
+    if (!auth) {
+      return new Response('Unauthorized with !auth.', { status: 401 });
+    }
+    if (auth !== expected) {
+      return new Response('Unauthorized:[' + auth + ']!=[' + expected + ']', { status: 401 });
     }
 
     let payload: any;
